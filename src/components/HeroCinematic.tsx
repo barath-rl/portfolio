@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FastForward, Terminal, ArrowDown } from 'lucide-react';
-import { useReducedMotion } from '../hooks/useReducedMotion';
 
 interface TextParticle {
   x: number;
@@ -24,8 +23,8 @@ interface HeroCinematicProps {
 export const HeroCinematic: React.FC<HeroCinematicProps> = ({ onIntroComplete }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const reducedMotion = useReducedMotion();
-  const [stage, setStage] = useState<'intro' | 'complete'>(reducedMotion ? 'complete' : 'intro');
+  // Ensure intro plays on initial visit; users can skip anytime via prominent Skip Intro button
+  const [stage, setStage] = useState<'intro' | 'complete'>('intro');
   const [currentTextLabel, setCurrentTextLabel] = useState<string>('');
   const stageRef = useRef<'intro' | 'complete'>(stage);
 
@@ -36,8 +35,33 @@ export const HeroCinematic: React.FC<HeroCinematicProps> = ({ onIntroComplete })
 
   const handleSkip = useCallback(() => {
     setStage('complete');
+    document.body.style.overflow = '';
     if (onIntroComplete) onIntroComplete();
   }, [onIntroComplete]);
+
+  // Lock scroll during intro so user always views the cinematic sequence
+  useEffect(() => {
+    if (stage === 'intro') {
+      window.scrollTo(0, 0);
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [stage]);
+
+  // Support Space or Escape to skip intro
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (stage === 'intro' && (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter')) {
+        handleSkip();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [stage, handleSkip]);
 
   useEffect(() => {
     if (stage === 'complete') {
