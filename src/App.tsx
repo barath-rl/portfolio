@@ -16,8 +16,8 @@ export const App: React.FC = () => {
       {/* Background Interactive Ambient Particle Field */}
       <ParticleBackground />
 
-      {/* Futuristic Grid Layer */}
-      <div className="fixed inset-0 tech-grid pointer-events-none z-0 opacity-40" />
+      {/* Futuristic Blueprint Grid Layer */}
+      <div className="fixed inset-0 tech-grid pointer-events-none z-0 opacity-20" />
 
       {/* Main UI */}
       <div className="relative z-10 flex flex-col">

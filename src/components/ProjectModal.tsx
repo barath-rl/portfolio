@@ -1,6 +1,19 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ArrowRight, FileText, CheckCircle2, Layers, Cpu, Code2 } from 'lucide-react';
+import {
+  X,
+  ArrowRight,
+  FileText,
+  CheckCircle2,
+  Layers,
+  Cpu,
+  Code2,
+  TrendingUp,
+  AlertTriangle,
+  MessageSquare,
+  BarChart3,
+  Sparkles,
+} from 'lucide-react';
 import type { Project } from '../types';
 
 interface ProjectModalProps {
@@ -11,12 +24,14 @@ interface ProjectModalProps {
 export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) => {
   const [activeStepIndex, setActiveStepIndex] = useState(0);
   const [selectedDocType, setSelectedDocType] = useState<string>('Invoice');
+  const [jewelTab, setJewelTab] = useState<'insights' | 'risks' | 'chat'>('insights');
 
   useEffect(() => {
     setActiveStepIndex(0);
     if (project?.supportedDocuments && project.supportedDocuments.length > 0) {
       setSelectedDocType(project.supportedDocuments[0]);
     }
+    setJewelTab('insights');
   }, [project]);
 
   useEffect(() => {
@@ -235,6 +250,154 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
 - **Itemized Contents:** Multi-tier nested box classification`}
                 </pre>
               </div>
+            </div>
+          )}
+
+          {/* 2. AI Jewel Sales Advisor Specifics */}
+          {project.id === 'jewel-sales-advisor' && (
+            <div className="border border-white/[0.08] rounded-xl p-5 sm:p-7 bg-[#040508] mb-8">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 border-b border-white/[0.06] pb-3">
+                <div className="font-mono text-xs text-cyan-400 uppercase tracking-wider flex items-center gap-2">
+                  <BarChart3 className="w-4 h-4" />
+                  SALES ADVISORY ENGINE // QWEN 3.5 + HF API
+                </div>
+
+                {/* Sub tabs */}
+                <div className="flex items-center gap-1.5 font-mono text-xs">
+                  <button
+                    onClick={() => setJewelTab('insights')}
+                    className={`px-3 py-1 rounded transition-colors cursor-pointer ${
+                      jewelTab === 'insights'
+                        ? 'bg-cyan-950 text-cyan-300 border border-cyan-500/40'
+                        : 'text-slate-400 hover:text-white'
+                    }`}
+                  >
+                    Insights
+                  </button>
+                  <button
+                    onClick={() => setJewelTab('risks')}
+                    className={`px-3 py-1 rounded transition-colors cursor-pointer ${
+                      jewelTab === 'risks'
+                        ? 'bg-cyan-950 text-cyan-300 border border-cyan-500/40'
+                        : 'text-slate-400 hover:text-white'
+                    }`}
+                  >
+                    Risks
+                  </button>
+                  <button
+                    onClick={() => setJewelTab('chat')}
+                    className={`px-3 py-1 rounded transition-colors cursor-pointer flex items-center gap-1.5 ${
+                      jewelTab === 'chat'
+                        ? 'bg-cyan-950 text-cyan-300 border border-cyan-500/40'
+                        : 'text-slate-400 hover:text-white'
+                    }`}
+                  >
+                    <MessageSquare className="w-3.5 h-3.5" />
+                    <span>Conversational Q&A</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Tab 1: Business Insights & Trends */}
+              {jewelTab === 'insights' && (
+                <div className="space-y-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div className="p-3.5 rounded-lg bg-[#080b12] border border-white/5">
+                      <div className="flex items-center gap-2 text-cyan-400 text-xs font-mono mb-1">
+                        <TrendingUp className="w-3.5 h-3.5" />
+                        <span>TOP CATEGORY</span>
+                      </div>
+                      <div className="text-white font-semibold text-sm">22K Diamond Solitaires</div>
+                      <div className="text-slate-400 text-xs mt-1">+34% festive velocity increase</div>
+                    </div>
+
+                    <div className="p-3.5 rounded-lg bg-[#080b12] border border-white/5">
+                      <div className="flex items-center gap-2 text-emerald-400 text-xs font-mono mb-1">
+                        <Sparkles className="w-3.5 h-3.5" />
+                        <span>GROSS MARGIN PEAK</span>
+                      </div>
+                      <div className="text-white font-semibold text-sm">Custom Bridal Chokers</div>
+                      <div className="text-slate-400 text-xs mt-1">41.8% average realized margin</div>
+                    </div>
+
+                    <div className="p-3.5 rounded-lg bg-[#080b12] border border-white/5">
+                      <div className="flex items-center gap-2 text-cyan-400 text-xs font-mono mb-1">
+                        <BarChart3 className="w-3.5 h-3.5" />
+                        <span>DATA INGESTION</span>
+                      </div>
+                      <div className="text-white font-semibold text-sm">Automated Pipeline</div>
+                      <div className="text-slate-400 text-xs mt-1">Multi-store CSV/Excel aggregation</div>
+                    </div>
+                  </div>
+
+                  <div className="p-4 rounded-lg bg-[#020305] border border-white/5 font-mono text-xs text-slate-300 leading-relaxed">
+                    <span className="text-cyan-400 font-semibold block mb-1">
+                      // QWEN 3.5 AUTOMATED SYNTHESIS:
+                    </span>
+                    "Analysis of 12,400 jewelry sales records indicates strong demand in bridal solitaire rings and lightweight gold chains. Customer repeat purchases surged during wedding season clusters. Recommendation: Prioritize inventory replenishment for 18K/22K studded SKUs."
+                  </div>
+                </div>
+              )}
+
+              {/* Tab 2: Risks & Future Recommendations */}
+              {jewelTab === 'risks' && (
+                <div className="space-y-4">
+                  <div className="p-4 rounded-lg bg-amber-950/20 border border-amber-500/30 flex items-start gap-3 text-xs">
+                    <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                    <div>
+                      <span className="text-amber-300 font-semibold uppercase block mb-0.5">
+                        Identified Business Risk: Slow-Moving Heavy Bangles
+                      </span>
+                      <span className="text-slate-300 font-sans">
+                        High inventory capital locked in 50g+ traditional bangles with over 180 days of stock holding. Metal price volatility poses potential margin compression.
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="p-4 rounded-lg bg-[#020305] border border-white/5 font-mono text-xs text-slate-300 leading-relaxed">
+                    <span className="text-cyan-400 font-semibold block mb-1">
+                      // STRATEGIC ADVISORY RECOMMENDATIONS:
+                    </span>
+                    1. Reallocate 25% of working capital from slow-moving 50g bangles to fast-turnover diamond studs.
+                    <br />
+                    2. Launch targeted promotional bundle campaigns for wedding season pre-bookings.
+                    <br />
+                    3. Implement dynamic gold rate hedging triggers based on weekly inventory turnover velocity.
+                  </div>
+                </div>
+              )}
+
+              {/* Tab 3: Conversational Interaction */}
+              {jewelTab === 'chat' && (
+                <div className="space-y-3 font-mono text-xs">
+                  <div className="p-3.5 rounded-lg bg-[#080d17] border border-white/10 flex items-start gap-2.5">
+                    <div className="w-6 h-6 rounded bg-slate-700 flex items-center justify-center text-slate-200 text-[10px] shrink-0">
+                      YOU
+                    </div>
+                    <div className="text-slate-200">
+                      "Which jewelry category had the highest gross margin last month, and what should we reorder for next week?"
+                    </div>
+                  </div>
+
+                  <div className="p-3.5 rounded-lg bg-cyan-950/30 border border-cyan-500/30 flex items-start gap-2.5">
+                    <div className="w-6 h-6 rounded bg-cyan-500 flex items-center justify-center text-black text-[10px] font-bold shrink-0">
+                      AI
+                    </div>
+                    <div className="text-slate-200 space-y-1.5 leading-relaxed">
+                      <div className="text-cyan-300 font-semibold flex items-center gap-1.5">
+                        <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
+                        <span>Qwen 3.5 (Hugging Face Inference API):</span>
+                      </div>
+                      <p className="text-slate-300 font-sans">
+                        Based on your uploaded sales ledger, <strong>Diamond Solitaire Rings</strong> achieved the highest gross margin at <strong>38.4%</strong>, outperforming gold bullion coins by 26%.
+                      </p>
+                      <p className="text-slate-300 font-sans">
+                        <strong>Reorder Action:</strong> Reorder 15 units of SKU-SOL-18K-050 to maintain safe stock ahead of the upcoming festival weekend.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
           )}
 
