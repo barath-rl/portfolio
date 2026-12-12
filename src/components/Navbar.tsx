@@ -1,44 +1,31 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Terminal, Cpu } from 'lucide-react';
+import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { personalInfo } from '../data/portfolioData';
 
 const NAV_ITEMS = [
-  { label: 'HOME', href: '#home' },
-  { label: 'ABOUT', href: '#about' },
+  { label: 'ABOUT', href: '#identity' },
+  { label: 'SYSTEMS', href: '#systems' },
   { label: 'WORK', href: '#work' },
+  { label: 'PLAYGROUND', href: '#playground' },
   { label: 'EXPERIENCE', href: '#experience' },
-  { label: 'SKILLS', href: '#skills' },
+  { label: 'TECH', href: '#tech' },
   { label: 'CONTACT', href: '#contact' },
 ];
 
 export const Navbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState('home');
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 40);
-
-      // Simple active section detection
-      const sections = ['home', 'about', 'work', 'experience', 'skills', 'contact'];
-      for (const section of sections) {
-        const el = document.getElementById(section);
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          if (rect.top <= 200 && rect.bottom >= 200) {
-            setActiveSection(section);
-            break;
-          }
-        }
-      }
+      setScrolled(window.scrollY > 50);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Close mobile menu on esc
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setMobileMenuOpen(false);
@@ -47,7 +34,6 @@ export const Navbar: React.FC = () => {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  // Prevent scroll when mobile menu is open
   useEffect(() => {
     if (mobileMenuOpen) {
       document.body.style.overflow = 'hidden';
@@ -72,69 +58,63 @@ export const Navbar: React.FC = () => {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           scrolled
-            ? 'bg-[#030407]/80 backdrop-blur-xl border-b border-white/[0.06] py-3.5 shadow-2xl'
-            : 'bg-transparent py-5'
+            ? 'bg-[#040507]/80 backdrop-blur-md border-b border-white/[0.06] py-3.5 shadow-2xl'
+            : 'bg-transparent py-6'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-6 sm:px-10 flex items-center justify-between">
           {/* Brand */}
           <a
             href="#home"
             onClick={(e) => scrollToSection(e, '#home')}
-            className="group flex items-center gap-2.5 font-display font-bold text-base sm:text-lg tracking-wider text-white hover:text-cyan-400 transition-colors"
+            className="group flex items-baseline gap-2 text-white hover:text-cyan-400 transition-colors cursor-pointer"
+            aria-label="Back to top"
           >
-            <div className="w-7 h-7 rounded border border-cyan-500/40 bg-cyan-950/20 flex items-center justify-center group-hover:border-cyan-400 transition-colors">
-              <Cpu className="w-3.5 h-3.5 text-cyan-400" />
-            </div>
-            <span>BARATH R L</span>
-            <span className="hidden md:inline-block font-mono text-xs font-normal text-slate-500 ml-1">
+            <span className="font-display font-extrabold text-lg sm:text-xl tracking-tighter">
+              BARATH.
+            </span>
+            <span className="font-mono text-[10px] text-slate-500 uppercase tracking-widest hidden sm:inline">
               // AI ENGINEER
             </span>
           </a>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-1 sm:gap-2">
-            {NAV_ITEMS.map((item) => {
-              const isActive = activeSection === item.href.replace('#', '');
-              return (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  onClick={(e) => scrollToSection(e, item.href)}
-                  className={`relative px-3.5 py-1.5 rounded text-xs font-mono tracking-widest transition-all duration-200 ${
-                    isActive
-                      ? 'text-cyan-300 font-semibold bg-cyan-950/30 border border-cyan-500/30'
-                      : 'text-slate-400 hover:text-slate-200 hover:bg-white/[0.03]'
-                  }`}
-                >
-                  {item.label}
-                  {isActive && (
-                    <motion.div
-                      layoutId="activeNavIndicator"
-                      className="absolute bottom-0 left-2 right-2 h-0.5 bg-cyan-400"
-                      transition={{ type: 'spring', stiffness: 350, damping: 30 }}
-                    />
-                  )}
-                </a>
-              );
-            })}
+          <nav className="hidden md:flex items-center gap-7">
+            {NAV_ITEMS.map((item) => (
+              <a
+                key={item.label}
+                href={item.href}
+                onClick={(e) => scrollToSection(e, item.href)}
+                className="font-mono text-[11px] text-slate-400 hover:text-white tracking-widest uppercase transition-colors relative py-1 cursor-pointer group"
+              >
+                <span>{item.label}</span>
+                <span className="absolute bottom-0 left-0 w-0 h-px bg-cyan-400 transition-all duration-300 group-hover:w-full" />
+              </a>
+            ))}
+
+            <a
+              href={personalInfo.links.email}
+              className="ml-4 px-3.5 py-1.5 rounded-full border border-white/10 hover:border-cyan-400/50 bg-white/[0.02] hover:bg-cyan-950/20 text-slate-300 hover:text-cyan-300 font-mono text-[10px] tracking-widest uppercase transition-all flex items-center gap-1.5"
+            >
+              <span>TRANSMIT</span>
+              <ArrowUpRight className="w-3 h-3" />
+            </a>
           </nav>
 
-          {/* Mobile Menu Trigger Button */}
+          {/* Mobile Menu Trigger */}
           <button
-            onClick={() => setMobileMenuOpen(true)}
-            className="md:hidden p-2 rounded-lg border border-white/10 text-slate-300 hover:text-white hover:border-cyan-400/50 bg-black/40 backdrop-blur-md cursor-pointer focus:outline-none focus:ring-2 focus:ring-cyan-500"
-            aria-label="Open mobile navigation menu"
-            aria-expanded={mobileMenuOpen}
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="md:hidden p-2 rounded text-slate-300 hover:text-white focus:outline-none cursor-pointer"
+            aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
           >
-            <Menu className="w-5 h-5" />
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </header>
 
-      {/* Fullscreen Animated Mobile Menu Overlay */}
+      {/* Mobile Drawer */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
@@ -142,61 +122,41 @@ export const Navbar: React.FC = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-50 bg-[#030407]/98 backdrop-blur-2xl flex flex-col justify-between p-6 sm:p-10 md:hidden"
-            role="dialog"
-            aria-modal="true"
+            className="fixed inset-0 z-40 bg-[#040507]/95 backdrop-blur-xl md:hidden flex flex-col justify-between p-8 pt-28"
           >
-            {/* Header with Close */}
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 font-mono text-xs text-cyan-400 tracking-wider">
-                <Terminal className="w-4 h-4" />
-                <span>NAVIGATION // INTERFACE</span>
-              </div>
-              <button
-                onClick={() => setMobileMenuOpen(false)}
-                className="p-2.5 rounded-full border border-white/10 text-slate-300 hover:text-white hover:border-cyan-400/50 cursor-pointer focus:outline-none focus:ring-2 focus:ring-cyan-500"
-                aria-label="Close navigation menu"
-              >
-                <X className="w-6 h-6" />
-              </button>
-            </div>
-
-            {/* Navigation List */}
-            <nav className="flex flex-col gap-5 my-auto">
-              {NAV_ITEMS.map((item, idx) => {
-                const isActive = activeSection === item.href.replace('#', '');
-                return (
+            <div className="flex flex-col space-y-6">
+              <span className="font-mono text-xs text-slate-500 uppercase tracking-widest">
+                // SCENE DIRECTORY
+              </span>
+              <nav className="flex flex-col space-y-5">
+                {NAV_ITEMS.map((item, idx) => (
                   <motion.a
                     key={item.label}
                     href={item.href}
-                    onClick={(e) => scrollToSection(e, item.href)}
-                    initial={{ opacity: 0, x: -25 }}
+                    initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: idx * 0.06, duration: 0.3 }}
-                    className="flex items-center justify-between group py-2 border-b border-white/[0.04]"
+                    transition={{ delay: idx * 0.05 }}
+                    onClick={(e) => scrollToSection(e, item.href)}
+                    className="font-display text-3xl font-bold text-slate-200 hover:text-cyan-300 tracking-tight flex items-baseline justify-between py-1 border-b border-white/[0.05]"
                   >
-                    <span className="font-mono text-xs text-cyan-500/70">
+                    <span>{item.label}</span>
+                    <span className="font-mono text-xs text-slate-600 font-normal">
                       0{idx + 1}
                     </span>
-                    <span
-                      className={`text-2xl sm:text-3xl font-display font-semibold tracking-wider transition-colors ${
-                        isActive ? 'text-cyan-400' : 'text-slate-200 group-hover:text-cyan-300'
-                      }`}
-                    >
-                      {item.label}
-                    </span>
-                    <span className="font-mono text-xs text-slate-600 group-hover:text-cyan-400 transition-colors">
-                      →
-                    </span>
                   </motion.a>
-                );
-              })}
-            </nav>
+                ))}
+              </nav>
+            </div>
 
-            {/* Footer status inside mobile menu */}
-            <div className="pt-6 border-t border-white/[0.08] flex items-center justify-between text-xs font-mono text-slate-500">
-              <span>LOCATION: TRICHY, TN</span>
-              <span className="text-cyan-400">STATUS: ONLINE</span>
+            <div className="pt-8 border-t border-white/[0.08] flex items-center justify-between font-mono text-xs text-slate-400">
+              <span>TRICHY, TAMIL NADU</span>
+              <a
+                href={personalInfo.links.email}
+                className="text-cyan-400 hover:underline flex items-center gap-1"
+              >
+                <span>EMAIL DIRECT</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
             </div>
           </motion.div>
         )}

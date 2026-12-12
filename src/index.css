@@ -10,30 +10,33 @@
   html {
     color-scheme: dark;
     font-family: var(--font-sans);
-    background-color: #030407;
-    color: #f1f5f9;
+    background-color: #040507;
+    color: #e2e8f0;
+    scroll-behavior: smooth;
   }
 
   body {
-    background-color: #030407;
+    background-color: #040507;
     overflow-x: hidden;
     margin: 0;
     padding: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   /* Custom subtle scrollbar */
   ::-webkit-scrollbar {
-    width: 6px;
+    width: 5px;
   }
   ::-webkit-scrollbar-track {
-    background: #030407;
+    background: #040507;
   }
   ::-webkit-scrollbar-thumb {
-    background: #1e293b;
-    border-radius: 3px;
+    background: #181d26;
+    border-radius: 2px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #334155;
+    background: #252e3d;
   }
 }
 
@@ -49,37 +52,355 @@
   font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
-/* Subtle blueprint grid */
+/* Subtle architectural coordinate grid */
 .tech-grid {
-  background-size: 40px 40px;
+  background-size: 60px 60px;
   background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
 }
 
 .tech-grid-dense {
-  background-size: 20px 20px;
+  background-size: 24px 24px;
   background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
 }
 
-/* Radar sweep / glow utilities */
-.glow-cyan-subtle {
-  box-shadow: 0 0 25px -5px rgba(6, 182, 212, 0.15);
+/* Vignette mask around viewport */
+.cinematic-vignette {
+  background: radial-gradient(
+    circle at center,
+    transparent 45%,
+    rgba(4, 5, 7, 0.5) 80%,
+    rgba(4, 5, 7, 0.95) 100%
+  );
 }
 
-.glow-border {
-  border-color: rgba(255, 255, 255, 0.08);
+/* Ambient glow accents (restrained cyan) */
+.ambient-glow-cyan {
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(6, 182, 212, 0.08) 0%,
+    transparent 65%
+  );
 }
 
-.glow-border:hover {
+/* Fine architectural borders */
+.cinematic-border {
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.cinematic-border-hover:hover {
   border-color: rgba(6, 182, 212, 0.35);
+}
+
+/* Subtle scanline effect for technical labels */
+.scanline {
+  background: linear-gradient(
+    to bottom,
+    rgba(255,255,255,0),
+    rgba(255,255,255,0) 50%,
+    rgba(0, 0, 0, 0.3) 50%,
+    rgba(0, 0, 0, 0.3)
+  );
+  background-size: 100% 4px;
+}
+
+/* Hide scrollbar for clean UI containers */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 /* Responsive motion handling */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+}
+
+/* ==========================================================================
+   Print-specific styles & pagination rules
+   Preserves cinematic dark aesthetics while ensuring precise page fragmentation
+   ========================================================================== */
+@media print {
+  /* 1. Page margin and color fidelity */
+  @page {
+    margin: 12mm 10mm;
+    size: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+    text-shadow: none !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  html,
+  body {
+    background-color: #040507 !important;
+    color: #e2e8f0 !important;
+    overflow: visible !important;
+    height: auto !important;
+    min-height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* 2. Hide purely decorative and screen-fixed elements that obstruct print */
+  .custom-cursor-container,
+  .scene-tracker-container,
+  .film-grain-layer,
+  .vignette-layer,
+  .cinematic-vignette,
+  canvas,
+  .ambient-glow-cyan,
+  .project-floating-cta {
+    display: none !important;
+  }
+
+  /* Turn fixed background overlays off */
+  .fixed.inset-0.tech-grid {
+    display: none !important;
+  }
+
+  /* Prevent fixed navbar from repeating on every printed page header */
+  nav.fixed,
+  header.fixed {
+    position: static !important;
+  }
+
+  /* 3. Section 04: Projects container rules
+     Do NOT force the Projects section to a new page; allow natural pagination. */
+  #work {
+    min-height: auto !important;
+    height: auto !important;
+    display: block !important;
+    padding-top: 0.75rem !important;
+    padding-bottom: 0.75rem !important;
+    break-before: auto !important;
+    page-break-before: auto !important;
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+    overflow: visible !important;
+  }
+
+  #work > div,
+  #work .max-w-7xl {
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: block !important;
+    height: auto !important;
+  }
+
+  /* Prevent projects section header from being orphaned */
+  .projects-header-wrapper {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    margin-bottom: 1rem !important;
+  }
+
+  .projects-header-wrapper > div {
+    margin-bottom: 0.75rem !important;
+  }
+
+  .projects-header-wrapper h2 {
+    font-size: 2.25rem !important;
+    line-height: 1.1 !important;
+    margin-bottom: 0.5rem !important;
+  }
+
+  .projects-header-wrapper p {
+    font-size: 0.95rem !important;
+    margin-top: 0.5rem !important;
+    line-height: 1.4 !important;
+  }
+
+  .projects-showcase {
+    display: block !important;
+  }
+
+  .projects-showcase > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 1rem !important;
+  }
+
+  /* 4. Primary print pagination unit: The project <article>
+     Keeps heading, visual frame, description, tech stack, execution flowgraph,
+     and action buttons together as one unit.
+     Moves only the individual project that does not fit in remaining printable space.
+     Does NOT force a page break if it fits, allowing multiple projects per page.
+     Splits gracefully if a project is taller than a full printable page. */
+  .project-article,
+  #work article {
+    break-inside: avoid-page !important;
+    page-break-inside: avoid !important;
+    break-before: auto !important;
+    page-break-before: auto !important;
+    break-after: auto !important;
+    page-break-after: auto !important;
+    display: block !important;
+    position: relative !important;
+    box-sizing: border-box !important;
+
+    /* Ensure content is not clipped if taller than a full page */
+    overflow: visible !important;
+    height: auto !important;
+    min-height: auto !important;
+    max-height: none !important;
+
+    /* Print-optimized vertical padding and spacing */
+    padding-top: 0.5rem !important;
+    padding-bottom: 0.5rem !important;
+    margin-bottom: 0.75rem !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
+  }
+
+  /* 5. Project Heading and Meta Bar */
+  .project-meta-bar,
+  .project-title {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  .project-meta-bar {
+    margin-bottom: 0.35rem !important;
+  }
+
+  .project-title {
+    font-size: 1.35rem !important;
+    line-height: 1.15 !important;
+    margin-bottom: 0.5rem !important;
+    color: #ffffff !important;
+  }
+
+  /* 6. Visual Frame print handling */
+  .project-visual-wrapper {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    overflow: visible !important;
+    margin-bottom: 0.5rem !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    background-color: #06080d !important;
+  }
+
+  .project-visual-container {
+    min-height: auto !important;
+    height: auto !important;
+    padding: 0.35rem 0.5rem !important;
+    overflow: visible !important;
+    background-color: #06080d !important;
+  }
+
+  .project-visual-card {
+    max-width: 100% !important;
+    padding: 0.5rem 0.65rem !important;
+    backdrop-filter: none !important;
+    background-color: rgba(8, 12, 20, 0.95) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  }
+
+  .project-visual-card .mb-6 {
+    margin-bottom: 0.35rem !important;
+  }
+
+  .project-visual-card .pb-4 {
+    padding-bottom: 0.25rem !important;
+  }
+
+  .project-visual-card .p-4 {
+    padding: 0.35rem 0.5rem !important;
+  }
+
+  .project-visual-card .text-2xl {
+    font-size: 1.1rem !important;
+    line-height: 1.25 !important;
+  }
+
+  /* 7. Execution Flowgraph (Pipeline Steps)
+     Allow wrapping in print so horizontal overflow is prevented and no steps are cut off */
+  .project-pipeline-container {
+    overflow: visible !important;
+    padding-top: 0.15rem !important;
+    padding-bottom: 0.15rem !important;
+  }
+
+  .project-pipeline-row {
+    flex-wrap: wrap !important;
+    min-width: 0 !important;
+    gap: 0.25rem !important;
+  }
+
+  .project-pipeline-row > div {
+    padding: 0.25rem 0.45rem !important;
+  }
+
+  /* 8. Description & Technology Details Grid */
+  .project-content-grid {
+    display: grid !important;
+    grid-template-columns: 7fr 5fr !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    gap: 1rem !important;
+    overflow: visible !important;
+    align-items: start !important;
+  }
+
+  .project-description-col {
+    break-inside: auto !important;
+  }
+
+  .project-description-col p {
+    font-size: 0.85rem !important;
+    line-height: 1.35 !important;
+  }
+
+  .project-description-col .space-y-4 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 0.25rem !important;
+  }
+
+  .project-tech-col {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    padding-left: 0.75rem !important;
+    border-left: 1px solid rgba(255, 255, 255, 0.08) !important;
+  }
+
+  .project-tech-col .space-y-6 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 0.25rem !important;
+  }
+
+  .project-tech-col span {
+    font-size: 0.7rem !important;
+    padding: 0.15rem 0.4rem !important;
+  }
+
+  .project-action-btn {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    padding: 0.35rem 0.75rem !important;
+    font-size: 0.7rem !important;
+  }
+
+  /* 9. Floorplan Playground anchor in print */
+  #playground {
+    break-before: auto !important;
+    page-break-before: auto !important;
+    break-inside: auto !important;
+    overflow: visible !important;
+    padding-top: 1.5rem !important;
   }
 }

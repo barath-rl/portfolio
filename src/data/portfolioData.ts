@@ -75,6 +75,9 @@ export const constellationNodes: ConstellationNode[] = [
     description: 'System-level integration of autonomous agents, reasoning loops, and production AI architectures.',
     x: 50,
     y: 50,
+    relatedNodeIds: ['python', 'langchain', 'langgraph', 'rag', 'llms', 'fastapi', 'postgresql', 'vector-dbs', 'langsmith'],
+    relatedProjectIds: ['document-intelligence', 'jewel-sales-advisor', 'construction-floorplan-ai'],
+    practicalEvidence: 'Central discipline uniting Opal Minds AI agent internship, production document extraction, and CAD floorplan vectorization.',
   },
   {
     id: 'python',
@@ -83,6 +86,9 @@ export const constellationNodes: ConstellationNode[] = [
     description: 'Primary language for developing AI pipelines, asynchronous services, and mathematical agent logic.',
     x: 22,
     y: 28,
+    relatedNodeIds: ['fastapi', 'langchain', 'langgraph', 'postgresql'],
+    relatedProjectIds: ['document-intelligence', 'jewel-sales-advisor', 'construction-floorplan-ai'],
+    practicalEvidence: 'Core language used across all 3 production repositories for API orchestration, OpenCV transforms, and custom agent tools.',
   },
   {
     id: 'langchain',
@@ -91,6 +97,9 @@ export const constellationNodes: ConstellationNode[] = [
     description: 'Composable abstractions for chaining prompts, parsers, and custom retrieval mechanisms.',
     x: 50,
     y: 18,
+    relatedNodeIds: ['langgraph', 'langsmith', 'rag', 'llms'],
+    relatedProjectIds: ['document-intelligence'],
+    practicalEvidence: 'Used in AI Document Intelligence to chain Mistral Large & GPT-OSS 120B with deterministic Pydantic schema parsers.',
   },
   {
     id: 'langgraph',
@@ -99,6 +108,9 @@ export const constellationNodes: ConstellationNode[] = [
     description: 'Stateful, cyclic multi-agent orchestration and human-in-the-loop workflows.',
     x: 78,
     y: 26,
+    relatedNodeIds: ['langchain', 'langsmith', 'llms'],
+    relatedProjectIds: ['document-intelligence'],
+    practicalEvidence: 'Engineered cyclic state workflows and tool routing during Opal Minds AI Engineer internship.',
   },
   {
     id: 'rag',
@@ -107,14 +119,20 @@ export const constellationNodes: ConstellationNode[] = [
     description: 'Retrieval-Augmented Generation architectures bridging unstructured documents with contextual generation.',
     x: 82,
     y: 52,
+    relatedNodeIds: ['vector-dbs', 'llms', 'langchain'],
+    relatedProjectIds: ['document-intelligence', 'jewel-sales-advisor'],
+    practicalEvidence: 'Architected grounded retrieval pipelines connecting unstructured transactional data and PDFs to eliminate hallucination.',
   },
   {
     id: 'llms',
     label: 'LLMs',
     category: 'Models',
-    description: 'Prompt engineering, structured output formatting, and tool calling with Mistral Large, GPT-OSS 120B, and Hugging Face.',
+    description: 'Prompt engineering, structured output formatting, and tool calling with Mistral Large, Qwen 3.5, and Hugging Face.',
     x: 74,
     y: 78,
+    relatedNodeIds: ['langchain', 'langgraph', 'rag', 'fastapi'],
+    relatedProjectIds: ['document-intelligence', 'jewel-sales-advisor'],
+    practicalEvidence: 'Integrated Mistral Large, GPT-OSS 120B, and Qwen 3.5 with strict JSON schema constraints and automated eval sets.',
   },
   {
     id: 'fastapi',
@@ -123,6 +141,9 @@ export const constellationNodes: ConstellationNode[] = [
     description: 'High-performance asynchronous RESTful microservices for low-latency AI inference and endpoints.',
     x: 50,
     y: 84,
+    relatedNodeIds: ['python', 'postgresql', 'llms'],
+    relatedProjectIds: ['document-intelligence', 'jewel-sales-advisor', 'construction-floorplan-ai'],
+    practicalEvidence: 'Built asynchronous endpoints for streaming document parsing, sales data analysis, and floorplan vector payloads.',
   },
   {
     id: 'postgresql',
@@ -131,6 +152,9 @@ export const constellationNodes: ConstellationNode[] = [
     description: 'Relational data persistence, state storage, and relational schemas for production workflows.',
     x: 24,
     y: 76,
+    relatedNodeIds: ['fastapi', 'python', 'vector-dbs'],
+    relatedProjectIds: ['jewel-sales-advisor', 'construction-floorplan-ai'],
+    practicalEvidence: 'Used for transaction ledger storage, spatial metadata indexing, and persistent agent conversation checkpoints.',
   },
   {
     id: 'vector-dbs',
@@ -139,6 +163,9 @@ export const constellationNodes: ConstellationNode[] = [
     description: 'High-dimensional embeddings storage and approximate nearest neighbor (ANN) retrieval for RAG pipelines.',
     x: 16,
     y: 52,
+    relatedNodeIds: ['rag', 'python', 'postgresql'],
+    relatedProjectIds: ['document-intelligence'],
+    practicalEvidence: 'Stores semantic chunk embeddings with cosine similarity search for document intelligence queries.',
   },
   {
     id: 'langsmith',
@@ -147,6 +174,9 @@ export const constellationNodes: ConstellationNode[] = [
     description: 'Traceability, evaluation datasets, debugging, and prompt optimization across agent execution runs.',
     x: 35,
     y: 16,
+    relatedNodeIds: ['langchain', 'langgraph'],
+    relatedProjectIds: ['document-intelligence'],
+    practicalEvidence: 'Employed at Opal Minds for prompt tracing, token cost monitoring, and automated regression evaluations.',
   },
 ];
 
@@ -276,6 +306,67 @@ export const projects: Project[] = [
       'Hugging Face Inference API integration provides fast serverless inference with Qwen 3.5.',
       'FastAPI endpoints handle multi-format file uploads, tabular schema validation, and conversational streaming.',
       'Prompt templates strictly ground Qwen 3.5 responses to uploaded sales numbers to eliminate hallucinations.',
+    ],
+  },
+  {
+    id: 'construction-floorplan-ai',
+    number: '03',
+    title: 'AI Floorplan & Drawing Processing',
+    shortDescription:
+      'Computer vision and deep learning system extracting structural walls, doors, windows, room polygons, and architectural dimension callouts from construction drawings into structured CAD JSON.',
+    description:
+      'Engineered an architectural drawing processing system for construction blueprints and floorplans. The pipeline uses deep learning object detection (DETR / YOLOv8) and vector polygon tracing to detect structural walls, door swing orientations, window fenestrations, and room zones. The extracted elements are normalized into structured GeoJSON and CAD-compatible schemas for quantity takeoff and automated spatial validation.',
+    technologies: ['Python', 'FastAPI', 'PyTorch', 'OpenCV', 'Vector Geometry', 'PostgreSQL'],
+    supportedDocuments: ['CAD Blueprints', 'Architectural PDFs', 'Permit Drawings', 'BIM Schematics'],
+    pipeline: [
+      { id: 'fpp1', label: 'BLUEPRINT INGEST', sublabel: 'Raster / PDF / CAD' },
+      { id: 'fpp2', label: 'PREPROCESSING', sublabel: 'Deskew & Vectorize' },
+      { id: 'fpp3', label: 'VISION DETECTION', sublabel: 'DETR / YOLOv8' },
+      { id: 'fpp4', label: 'GEOMETRY ENGINE', sublabel: 'Polygon & Arc Tracing' },
+      { id: 'fpp5', label: 'STRUCTURED JSON', sublabel: 'Spatial CAD Output' },
+    ],
+    detailedPipeline: [
+      {
+        id: 'fdp1',
+        label: 'HIGH-RES INGESTION',
+        sublabel: 'Vector / Scan Ingestion',
+        description: 'Ingests multi-sheet construction plan sets, high-resolution TIFF/PDF architectural drawings, and CAD exports.',
+      },
+      {
+        id: 'fdp2',
+        label: 'GEOMETRIC PREPROCESSING',
+        sublabel: 'Normalization & Deskew',
+        description: 'Applies Hough transforms, line segment filtering, and coordinate normalizers to remove scanner distortion.',
+      },
+      {
+        id: 'fdp3',
+        label: 'VISION DETECTION (DETR/YOLO)',
+        sublabel: 'Deep Learning Object Detection',
+        description: 'Detects architectural primitives across walls, single/double doors, sliders, windows, and room boundaries.',
+      },
+      {
+        id: 'fdp4',
+        label: 'POLYGON & TOPOLOGY RESOLVER',
+        sublabel: 'Spatial Graph Construction',
+        description: 'Extracts exact bounding coordinates, door swing arcs, wall thickness metrics, and enclosed room areas.',
+      },
+      {
+        id: 'fdp5',
+        label: 'STRUCTURED JSON EXPORT',
+        sublabel: 'Normalized CAD Schema',
+        description: 'Outputs machine-readable structured JSON formatted for BIM pipelines, quantity surveying, and digital twin models.',
+      },
+    ],
+    features: [
+      'Multi-class architectural symbol detection (Walls, Doors, Windows, Room Zones, Dimension Annotations)',
+      'Deterministic spatial coordinate mapping matching SVG bounding boxes to structured JSON',
+      'Door swing direction analysis (Left, Right, Double, Sliding) and wall thickness calculation',
+      'Area takeoff computation with room classification and finish schedule association',
+    ],
+    architectureNotes: [
+      'Separates visual feature detection from topological graph reconstruction to guarantee geometric closure of rooms.',
+      'FastAPI asynchronous endpoints provide low-latency inference streaming with serialized JSON payloads.',
+      'Export schemas adhere to OpenBIM and IFC-compatible spatial hierarchy representations.',
     ],
   },
 ];

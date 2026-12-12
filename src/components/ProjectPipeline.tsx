@@ -14,8 +14,8 @@ export const ProjectPipeline: React.FC<ProjectPipelineProps> = ({
   isHovered,
 }) => {
   return (
-    <div className="w-full py-4 overflow-x-auto no-scrollbar">
-      <div className="flex items-center min-w-max gap-2 sm:gap-3">
+    <div className="project-pipeline-container w-full py-4 overflow-x-auto no-scrollbar">
+      <div className="project-pipeline-row flex items-center min-w-max gap-2 sm:gap-3">
         {steps.map((step, idx) => {
           const isLast = idx === steps.length - 1;
           return (

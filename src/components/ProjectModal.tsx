@@ -21,28 +21,12 @@ interface ProjectModalProps {
   onClose: () => void;
 }
 
-export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) => {
+const ProjectModalDialog: React.FC<{ project: Project; onClose: () => void }> = ({ project, onClose }) => {
   const [activeStepIndex, setActiveStepIndex] = useState(0);
-  const [selectedDocType, setSelectedDocType] = useState<string>('Invoice');
+  const [selectedDocType, setSelectedDocType] = useState<string>(() => {
+    return project.supportedDocuments?.[0] || 'Invoice';
+  });
   const [jewelTab, setJewelTab] = useState<'insights' | 'risks' | 'chat'>('insights');
-
-  useEffect(() => {
-    setActiveStepIndex(0);
-    if (project?.supportedDocuments && project.supportedDocuments.length > 0) {
-      setSelectedDocType(project.supportedDocuments[0]);
-    }
-    setJewelTab('insights');
-  }, [project]);
-
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [onClose]);
-
-  if (!project) return null;
 
   return (
     <AnimatePresence>
@@ -401,6 +385,55 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             </div>
           )}
 
+          {/* 3. AI Floorplan & Drawing Processing Specifics */}
+          {project.id === 'construction-floorplan-ai' && (
+            <div className="border border-white/[0.08] rounded-xl p-5 sm:p-7 bg-[#040508] mb-8">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 border-b border-white/[0.06] pb-3">
+                <div className="font-mono text-xs text-cyan-400 uppercase tracking-wider flex items-center gap-2">
+                  <Layers className="w-4 h-4" />
+                  FLOORPLAN EXTRACTION // DETR + YOLO + TOPOLOGY GRAPH
+                </div>
+                <button
+                  onClick={() => {
+                    onClose();
+                    setTimeout(() => {
+                      document.getElementById('playground')?.scrollIntoView({ behavior: 'smooth' });
+                    }, 200);
+                  }}
+                  className="px-3 py-1.5 rounded-lg bg-cyan-400 text-black font-mono text-xs font-semibold hover:bg-cyan-300 transition-colors flex items-center gap-1.5 cursor-pointer self-start sm:self-auto"
+                >
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>OPEN LIVE PLAYGROUND</span>
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+                <div className="p-3.5 rounded-lg bg-[#080b12] border border-white/5">
+                  <div className="text-cyan-400 text-xs font-mono mb-1">WALL &amp; BOUNDARY</div>
+                  <div className="text-white font-semibold text-sm">Polyline Extraction</div>
+                  <div className="text-slate-400 text-xs mt-1">Closed-loop geometric vector graphs</div>
+                </div>
+                <div className="p-3.5 rounded-lg bg-[#080b12] border border-white/5">
+                  <div className="text-emerald-400 text-xs font-mono mb-1">DOOR ARCS &amp; ORIENTATION</div>
+                  <div className="text-white font-semibold text-sm">Swing Angle Resolver</div>
+                  <div className="text-slate-400 text-xs mt-1">Left/Right/Double/Sliding categorization</div>
+                </div>
+                <div className="p-3.5 rounded-lg bg-[#080b12] border border-white/5">
+                  <div className="text-amber-400 text-xs font-mono mb-1">ROOM ZONING</div>
+                  <div className="text-white font-semibold text-sm">Area &amp; Takeoff Engine</div>
+                  <div className="text-slate-400 text-xs mt-1">Square footage &amp; schedule mapping</div>
+                </div>
+              </div>
+
+              <div className="p-4 rounded-lg bg-[#020305] border border-white/5 font-mono text-xs text-slate-300 leading-relaxed">
+                <span className="text-cyan-400 font-semibold block mb-1">
+                  // CAD TOPOLOGICAL GRAPH PIPELINE:
+                </span>
+                "Converts rasterized blueprints and high-resolution CAD vector files into clean OpenBIM / IFC-compatible JSON primitives. Structural walls are traced with thickness calculations, doors are mapped to their swing radiuses, and room areas are computed with polygon shoelace formulas."
+              </div>
+            </div>
+          )}
+
           {/* Key Architecture Notes */}
           {project.architectureNotes && (
             <div>
@@ -422,4 +455,18 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
       </div>
     </AnimatePresence>
   );
+};
+
+export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) => {
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [onClose]);
+
+  if (!project) return null;
+
+  return <ProjectModalDialog key={project.id} project={project} onClose={onClose} />;
 };

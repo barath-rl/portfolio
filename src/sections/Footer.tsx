@@ -8,27 +8,29 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="border-t border-white/[0.06] bg-[#020306] py-10 px-6 sm:px-8">
-      <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
-        <div className="flex items-center gap-3 text-xs font-mono text-slate-500">
-          <Terminal className="w-4 h-4 text-cyan-500" />
-          <span>{personalInfo.name} — AI ENGINEER</span>
-          <span className="text-slate-700">•</span>
-          <span>INTELLIGENT SYSTEMS</span>
+    <footer className="border-t border-white/[0.06] bg-[#030406] py-12 px-6 sm:px-12 md:px-16">
+      <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 font-mono text-xs text-slate-500">
+        <div className="flex items-center gap-3">
+          <Terminal className="w-3.5 h-3.5 text-cyan-400" />
+          <span className="text-slate-300 font-medium">{personalInfo.name}</span>
+          <span className="text-slate-700">//</span>
+          <span className="text-slate-400">AI ENGINEER</span>
+          <span className="text-slate-700 hidden sm:inline">•</span>
+          <span className="hidden sm:inline text-slate-500">PORTFOLIO EDITION 2026</span>
         </div>
 
         <div className="flex items-center gap-6">
-          <span className="font-mono text-xs text-slate-600">
-            LOC: {personalInfo.location.toUpperCase()}
+          <span className="text-[11px] text-slate-600 hidden md:inline">
+            COORDINATES: [10.7905° N, 78.7047° E]
           </span>
 
           <button
             onClick={scrollToTop}
-            className="flex items-center gap-1.5 font-mono text-xs text-slate-400 hover:text-cyan-300 transition-colors p-2 rounded border border-white/5 hover:border-cyan-500/30 cursor-pointer"
-            aria-label="Back to top"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded border border-white/5 hover:border-cyan-500/30 text-slate-400 hover:text-white transition-colors cursor-pointer"
+            aria-label="Scroll back to top"
           >
-            <span>TOP</span>
-            <ArrowUp className="w-3.5 h-3.5" />
+            <span>RETURN TO TOP</span>
+            <ArrowUp className="w-3.5 h-3.5 text-cyan-400" />
           </button>
         </div>
       </div>

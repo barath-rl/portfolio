@@ -12,7 +12,6 @@ export function useReducedMotion(): boolean {
       setMatches(e.matches);
     };
 
-    setMatches(mediaQuery.matches);
     mediaQuery.addEventListener('change', handleChange);
     return () => mediaQuery.removeEventListener('change', handleChange);
   }, []);

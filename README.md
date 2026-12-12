@@ -39,9 +39,9 @@ Built strictly with verified technical skills, professional experience, and prod
   - Interactive pipeline: `PDF → Document Processing → Document Classification → LLM Extraction → Structured Markdown`
   - Deep-dive view with supported classification targets: *Invoice*, *Air Waybill*, *Packing List*
   - Schema preview and model integration details (*Mistral Large*, *GPT-OSS 120B*, *FastAPI*, *Python*).
-- **Project 02 — AI Email Agent**:
-  - Interactive pipeline: `EMAIL → AI AGENT → TOOLS → LANGGRAPH → AUTOMATION`
-  - Deep-dive into cyclic state graphs, custom tool execution, and FastAPI REST integration.
+- **Project 02 — AI Jewel Sales Advisor**:
+  - Interactive pipeline: `SALES DATA → FASTAPI PIPELINE → QWEN 3.5 INFERENCE → RISK & INSIGHTS → CONVERSATIONAL UI`
+  - Deep-dive into sales analytics, risk identification, and conversational dataset Q&A via Qwen 3.5 and Hugging Face Inference API.
 
 ### 5. Interactive Technology Constellation (`SkillsConstellation.tsx`)
 - No arbitrary percentage bars.
